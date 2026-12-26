@@ -1,0 +1,376 @@
+
+
+
+
+
+*{box-sizing:border-box}:root{--bg:#090909;--panel:#11110f;--gold:#c7a66a;--gold2:#e5cb91;--text:#f2eee6;--muted:#aaa49a;--line:rgba(218,190,137,.19)}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='
+http://www.w3.org/2000/svg
+'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}.cursor-glow{position:fixed;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(194,153,83,.105),transparent 68%);transform:translate(-50%,-50%)}.topbar{height:82px;position:absolute;top:0;left:0;width:100%;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 6.5%;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(8,8,8,.4);backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{font:700 29px "Playfair Display",serif;color:#f1e7d4;letter-spacing:-3px}.brand-mark span{color:var(--gold)}.brand-name{font-size:10px;letter-spacing:2px;font-weight:700}.brand-name small{display:block;color:var(--gold);font-size:8px;letter-spacing:4px;margin-top:4px}.nav{display:flex;align-items:center;gap:36px;font-size:11px;letter-spacing:1px;color:#e3ded4}.nav a{transition:color .25s}.nav a:hover,.line-link:hover{color:var(--gold2)}.nav-contact{border:1px solid rgba(205,173,113,.55);padding:13px 18px;color:var(--gold2)!important}.nav-contact span{margin-left:14px}.menu-toggle{display:none;background:none;border:0;color:var(--gold);font-size:24px}
+.hero{height:min(900px,100vh);min-height:680px;position:relative;display:flex;align-items:center;padding:130px 10% 100px;overflow:hidden}.hero-image{position:absolute;inset:0;background:url("assets/modern-residence-01.jpg") center 42%/cover;filter:brightness(.47) saturate(.75);transform:scale(1.04);animation:heroZoom 18s ease-in-out infinite alternate}.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,7,.96) 0%,rgba(7,7,7,.73) 43%,rgba(7,7,7,.1) 100%),linear-gradient(0deg,#090909 0%,transparent 32%)}.hero-content{position:relative;z-index:2;max-width:720px}.eyebrow,.section-kicker{font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:600}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow span{width:26px;height:1px;background:var(--gold)}h1,h2{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-1.5px}h1{font-size:clamp(55px,7.7vw,105px);line-height:1.02;margin:32px 0 22px}h1 em,h2 em{font-weight:500;color:var(--gold2)}.hero-copy{font-size:14px;color:#d1cbc0;letter-spacing:.5px}.hero-actions{display:flex;align-items:center;gap:32px;margin-top:42px}.button{display:inline-flex;align-items:center;gap:35px;padding:17px 22px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;transition:.3s}.button-gold{background:linear-gradient(110deg,#b28a4c,#e2c58a);color:#15110b;box-shadow:0 0 0 rgba(210,174,106,0)}.button-gold:hover{box-shadow:0 0 28px rgba(210,174,106,.38);transform:translateY(-3px)}.text-link{font-size:10px;letter-spacing:1px;color:#ddd5c7}.text-link span{color:var(--gold);margin-left:12px}.hero-note{position:absolute;right:6.5%;bottom:105px;display:flex;align-items:center;gap:15px;font-size:8px;letter-spacing:2px;color:#c4bba9}.hero-note i{height:1px;width:55px;background:var(--gold)}.scroll-cue{position:absolute;bottom:35px;left:10%;font-size:8px;letter-spacing:2px;color:#a9a092}.scroll-cue span{color:var(--gold);margin-left:15px}
+.section-pad{padding:120px 10%}.intro{background:#0d0d0c}.intro-grid{display:grid;grid-template-columns:1.1fr .8fr;gap:12%;align-items:end;margin-top:35px}.intro h2,.section-heading h2,.film-copy h2,.contact h2{font-size:clamp(40px,5vw,66px);line-height:1.1;margin:0}.intro-text{max-width:450px;color:var(--muted);font-size:13px;line-height:1.9}.line-link{display:inline-block;margin-top:20px;color:var(--gold2);font-size:10px;letter-spacing:1px;border-bottom:1px solid var(--gold);padding-bottom:9px}.line-link span{margin-left:24px}
+.services{background:#10100f}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px}.section-heading h2{font-size:clamp(36px,4vw,54px);margin-top:18px}.section-heading>p{max-width:250px;color:var(--muted);font-size:12px;line-height:1.8}.service-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.service-card{padding:28px 24px 30px 0;border-right:1px solid var(--line);position:relative;transition:.35s}.service-card:not(:first-child){padding-left:24px}.service-card:last-child{border:0}.service-card:hover{background:radial-gradient(ellipse at 50% 55%,rgba(198,160,94,.11),transparent 70%);transform:translateY(-5px)}.service-card>span{font-size:9px;color:var(--gold)}.service-icon{font-size:28px;color:var(--gold2);margin:30px 0 22px}.service-card h3{font:500 19px "Playfair Display",serif}.service-card p{font-size:11px;line-height:1.8;color:var(--muted);min-height:60px}.service-card b{font-size:8px;letter-spacing:1px;color:var(--gold2);font-weight:500}
+.portfolio{background:#090909}.filters{display:flex;gap:10px;margin:-18px 0 28px}.filter{border:1px solid var(--line);background:transparent;color:#b9b1a4;padding:10px 17px;font-size:9px;letter-spacing:1px;cursor:pointer;transition:.25s}.filter:hover,.filter.active{background:var(--gold);border-color:var(--gold);color:#17120a}.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:13px}.gallery-item{position:relative;display:block;padding:0;border:0;background:#171512;overflow:hidden;cursor:pointer;text-align:left}.gallery-item.tall{grid-row:span 2}.gallery-item.wide{grid-column:span 2}.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:brightness(.83)}.gallery-item:hover img{transform:scale(1.055);filter:brightness(.58)}.gallery-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:25px;background:linear-gradient(0deg,rgba(0,0,0,.78),transparent 60%);opacity:.95}.gallery-overlay small{font-size:8px;letter-spacing:2px;color:var(--gold2);margin-bottom:8px}.gallery-overlay b{font:500 19px "Playfair Display",serif;color:#fff}.portfolio-note{font-size:10px;color:#827c72;margin-top:22px}
+.film-section{background:#11110f;display:grid;grid-template-columns:.75fr 1.25fr;gap:8%;align-items:center}.film-copy h2{margin:25px 0;font-size:clamp(42px,5vw,62px)}.film-copy p{color:var(--muted);font-size:12px;line-height:1.9;max-width:330px}.video-frame{position:relative;border:1px solid rgba(211,176,112,.35);padding:9px;background:#080808;box-shadow:0 0 50px rgba(184,143,77,.08)}.video-frame video{width:100%;display:block;max-height:500px;background:#050505}.video-label{position:absolute;bottom:20px;left:20px;font-size:8px;letter-spacing:2px;color:#fff;text-shadow:0 1px 5px #000;pointer-events:none}
+.contact{position:relative;text-align:center;overflow:hidden;background:#090909;padding-top:140px;padding-bottom:90px}.contact-glow{position:absolute;width:650px;height:450px;left:50%;top:15%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(184,140,68,.14),transparent 68%);pointer-events:none}.contact>*:not(.contact-glow){position:relative}.contact h2{font-size:clamp(48px,6vw,78px);margin:28px 0}.contact>p{font-size:12px;color:var(--muted);margin-bottom:35px}.contact-meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:100px;padding-top:22px;color:#8f887b;font-size:8px;letter-spacing:2px}
+footer{padding:28px 6.5%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);color:#8f887b;font-size:9px}footer>a:last-child{letter-spacing:1px;color:var(--gold)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:5vw}.lightbox.open{display:flex}.lightbox img{max-width:90vw;max-height:88vh;object-fit:contain;box-shadow:0 0 40px rgba(200,160,90,.16)}.lightbox-close{position:absolute;right:30px;top:20px;color:#fff;background:none;border:0;font-size:40px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes heroZoom{to{transform:scale(1.12)}}
+@media(max-width:900px){.section-pad{padding:90px 7%}.service-grid{grid-template-columns:repeat(2,1fr)}.service-card:nth-child(2){border-right:0}.service-card:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.service-card:nth-child(4){border-top:1px solid var(--line)}.film-section{grid-template-columns:1fr;gap:35px}.intro-grid{gap:6%}.gallery{grid-auto-rows:220px}}
+@media(max-width:650px){.topbar{height:70px;padding:0 6%}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:22px 7%;background:#0d0d0c;flex-direction:column;align-items:flex-start;gap:22px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.hero{min-height:690px;height:92vh;padding:130px 7% 90px}.hero-image{background-position:58% center}.hero-shade{background:linear-gradient(90deg,rgba(7,7,7,.92),rgba(7,7,7,.42)),linear-gradient(0deg,#090909,transparent 40%)}h1{font-size:clamp(52px,13vw,75px)}.hero-actions{align-items:flex-start;flex-direction:column;gap:22px}.hero-note{right:7%;bottom:78px}.scroll-cue{left:7%;bottom:28px}.section-pad{padding:76px 7%}.intro-grid{grid-template-columns:1fr;gap:25px}.section-heading{display:block}.section-heading>p{margin-top:18px}.service-grid{grid-template-columns:1fr 1fr}.service-card{padding:22px 14px 24px 0}.service-card:not(:first-child){padding-left:14px}.service-card:nth-child(3){padding-left:0}.service-card h3{font-size:17px}.service-card p{font-size:10px}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:190px;gap:8px}.gallery-item.tall{grid-row:span 2}.gallery-item.wide{grid-column:span 2}.gallery-overlay{padding:13px}.gallery-overlay b{font-size:15px}.gallery-overlay small{font-size:7px}.filters{flex-wrap:wrap}.contact h2{font-size:50px}.contact-meta{gap:18px;flex-direction:column;align-items:center;margin-top:70px}footer{padding:25px 7%;gap:18px;flex-wrap:wrap}footer>span{order:3;width:100%}.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){,::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+AK.
+AK INFRA PROJECTS
+
+
+☰
+
+
+
+About
+Services
+Portfolio
+Film
+Let's Talk ↗
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ARCHITECTURAL DESIGN · INTERIORS · VISUALIZATION
+
+
+
+Spaces that make a statement.
+
+
+
+
+Thoughtful design. Refined details. Distinctive spaces.
+
+
+
+
+
+Explore Portfolio ↗
+Discover AK Infra ↓
+
+
+
+
+
+
+01 / 03 — DESIGN WITH INTENTION
+
+
+SCROLL TO EXPLORE ↓
+
+
+
+
+
+
+
+01 — THE STUDIO
+
+
+
+
+
+We shape ideas into lasting spaces.
+
+
+
+
+
+
+AK Infra Projects is a design-focused studio creating considered residential spaces through architectural planning, elegant elevations and expressive interiors.
+
+
+
+
+From the first layout to the final visual, every detail is approached with clarity, creativity and purpose.
+
+
+Start a conversation ↗
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+02 — WHAT WE DO
+
+
+Design, from every angle.
+
+
+
+
+Ideas made tangible through a complete design approach.
+
+
+
+
+
+
+
+
+
+01
+
+⌂
+
+
+Architectural Planning
+
+
+Functional 2D construction plans shaped around your lifestyle and site.
+
+Explore service ↗
+
+
+
+
+
+02
+
+▱
+
+
+3D Front Elevation
+
+
+Distinctive facades, balanced materials and detailed exterior visualization.
+
+Explore service ↗
+
+
+
+
+
+03
+
+◇
+
+
+Interior Design
+
+
+Warm, modern interiors with thoughtful layouts, finishes and lighting.
+
+Explore service ↗
+
+
+
+
+
+04
+
+✳
+
+
+Vastu Consultation
+
+
+Planning guidance that considers orientation, flow and your preferences.
+
+Explore service ↗
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+03 — SELECTED WORK
+
+
+Spaces worth a closer look.
+
+
+
+
+A selection of residential exteriors and interior concepts.
+
+
+
+
+
+
+All work
+Exterior
+Interior
+
+
+
+
+
+
+INTERIOR DESIGNWarmth in every detail ↗
+
+INTERIOR DESIGNQuiet sophistication ↗
+
+3D EXTERIORModern expression ↗
+
+3D EXTERIORA distinctive facade ↗
+
+INTERIOR DESIGNLight, texture, balance ↗
+
+3D EXTERIORContemporary living ↗
+
+3D EXTERIORDesigned to feel like home ↗
+
+
+
+
+
+
+Portfolio imagery supplied for this website. Add actual project names and locations when ready.
+
+
+
+
+
+
+
+
+
+
+04 — MOTION & DETAIL
+
+
+See the vision come to life.
+
+
+Explore a project film and experience the atmosphere, materials and design language in motion.
+
+
+
+
+
+
+
+
+Your browser does not support video.
+
+AK INFRA — PROJECT FILM
+
+
+
+
+
+
+
+
+
+
+
+05 — YOUR PROJECT STARTS HERE
+
+
+
+Have a space in mind? Let's shape it.
+
+
+
+Tell us what you are planning. We'd love to hear about your project.
+
+
+
+href="
+https://wa.me/919630859304?text=Hello%20AK%20Infra%20Projects%2C%20I%20would%20like%20to%20discuss%20a%20project.
+"
+target="_blank" rel="noopener">
+Discuss Your Project ↗
+
+
+
+
+AK INFRA PROJECTS
+INDIA · AVAILABLE FOR PROJECTS
+WHATSAPP: +91 96308 59304
+INSTAGRAM: @AKINFRA01 ↗
+
+
+
+
+
+
+
+
+
+
+
+AK.
+AK INFRA PROJECTS
+
+
+© AK Infra Projects. All rights reserved.
+
+INSTAGRAM ↗
+BACK TO TOP ↑
+
+
+
+
+
+×
+
+
+
+
+
+
+
+
